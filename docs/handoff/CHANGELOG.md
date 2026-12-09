@@ -4,6 +4,10 @@ Newest first. Every change to the repo adds an entry here (see "Keep the handoff
 
 Format: `## YYYY-MM-DD — title`, then what changed, why, the branch or commits, and how it was verified.
 
+## 2026-12-09 — Smaller Product Hunt badge, above the headline (main)
+- **What:** moved the hero's Product Hunt badge (`a.ph`) from under the buttons to above the "Free · Mac + Android" eyebrow, shrunk to 40px tall (185px wide, from 250×54), with a 1px lift on hover. This is the small, announcement-style placement common on launch pages. The full-size badge under the buttons competed with them. `#hero .ph` in `website/src/styles/sections.css`.
+- **Verified:** website `npm test` 34/34, build without warnings, `npm run check` ok. Viewed in `vite preview` at 1440×900 and 375×812: the badge loads at 185×40 above the eyebrow and clears the nav bar on phones.
+
 ## 2026-12-09 — Product Hunt badge in the website hero (main)
 - **What:** `website/index.html` hero now shows Product Hunt's "Find us on Product Hunt" badge (`a.ph`) under the Download for Mac / Google Play buttons, where launch pages usually put it. It is Product Hunt's own embed link (opens in a new tab, `rel="noopener noreferrer"`) with the light theme, which suits the peach hero. `website/src/styles/sections.css` adds `#hero .ph` (spacing, clickable through the hero copy's `pointer-events: none`, scales down on narrow screens).
 - **Verified:** website `npm test` 34/34, build without warnings, `npm run check` ok. Viewed in `vite preview` at 1440×900, the pane width and 375×812: the badge loads at 250×54 under the buttons. On phones it overlaps the robot scene, as the buttons already do.
