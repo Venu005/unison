@@ -4,6 +4,10 @@ Newest first. Every change to the repo adds an entry here (see "Keep the handoff
 
 Format: `## YYYY-MM-DD — title`, then what changed, why, the branch or commits, and how it was verified.
 
+## 2026-12-09 — Product Hunt badge in the website hero (main)
+- **What:** `website/index.html` hero now shows Product Hunt's "Find us on Product Hunt" badge (`a.ph`) under the Download for Mac / Google Play buttons, where launch pages usually put it. It is Product Hunt's own embed link (opens in a new tab, `rel="noopener noreferrer"`) with the light theme, which suits the peach hero. `website/src/styles/sections.css` adds `#hero .ph` (spacing, clickable through the hero copy's `pointer-events: none`, scales down on narrow screens).
+- **Verified:** website `npm test` 34/34, build without warnings, `npm run check` ok. Viewed in `vite preview` at 1440×900, the pane width and 375×812: the badge loads at 250×54 under the buttons. On phones it overlaps the robot scene, as the buttons already do.
+
 ## 2026-12-09 — MacPip badge in the website footer (chore/play-listing-and-macpip-badge)
 - **What:** `website/index.html` footer now has the MacPip "Listed on MacPip" badge as a plain link to `https://macpip.com/apps/unison?ref=badge`, written into the static HTML (not added by script, no `rel`, not hidden), so MacPip's site check can see it. `website/src/styles/base.css` gives it its own footer row (`footer .badge`).
 - **Why the dark image only:** the site is always dark (`color-scheme: dark`), so the badge always uses `unison.svg?theme=dark` rather than MacPip's light/dark `<picture>`, which would show the light badge to light-mode visitors.

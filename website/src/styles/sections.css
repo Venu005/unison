@@ -5,6 +5,7 @@
 #hero h1 { font-size: clamp(56px, 8.5vw, 124px); font-weight: 800; letter-spacing: -.05em; line-height: .9; margin: 22px 0 0; }
 #hero p { font-size: 17px; line-height: 1.5; max-width: 400px; color: #3b2a1f; margin: 20px 0 0; }
 #hero .ctas { display: flex; gap: 10px; margin-top: 26px; pointer-events: auto; flex-wrap: wrap; }
+#hero .ph { display: inline-block; margin-top: 18px; pointer-events: auto; } #hero .ph img { display: block; max-width: 100%; height: auto; }
 #hero .p { background: #1d130d; color: #f9e3d1; } #hero .s { background: rgba(255,255,255,.4); color: #1d130d; }
 #hero .scroll { position: absolute; bottom: 22px; left: 50%; transform: translateX(-50%); font-size: 12px; color: #3b2a1f; }
 #hero .still { position: absolute; right: 8vw; top: 50%; transform: translateY(-50%); width: min(34vw, 420px); }
