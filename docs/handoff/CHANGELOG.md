@@ -4,6 +4,12 @@ Newest first. Every change to the repo adds an entry here (see "Keep the handoff
 
 Format: `## YYYY-MM-DD — title`, then what changed, why, the branch or commits, and how it was verified.
 
+## 2026-12-09 — MacPip badge in the website footer (chore/play-listing-and-macpip-badge)
+- **What:** `website/index.html` footer now has the MacPip "Listed on MacPip" badge as a plain link to `https://macpip.com/apps/unison?ref=badge`, written into the static HTML (not added by script, no `rel`, not hidden), so MacPip's site check can see it. `website/src/styles/base.css` gives it its own footer row (`footer .badge`).
+- **Why the dark image only:** the site is always dark (`color-scheme: dark`), so the badge always uses `unison.svg?theme=dark` rather than MacPip's light/dark `<picture>`, which would show the light badge to light-mode visitors.
+- **Note:** on 2026-12-09 MacPip's listing page still read "coming soon" and the badge image read "Coming to MacPip". Both are served by MacPip and should change once the listing goes live. After deploying, run "Check my site" at https://macpip.com/badge.
+- **Verified:** website `npm test` 34/34, build without warnings, `npm run check` ok, built `dist/index.html` contains the link exactly. Viewed in `vite preview`: badge loads at 204×58 in the footer.
+
 ## 2026-11-23 — Mac download count in the README (main)
 - Added a live Shields.io count next to the download link so readers can see the total number of `Unison.dmg` downloads across GitHub releases.
 - Verified that the badge showed 227 downloads, matching the sum across six public GitHub releases.

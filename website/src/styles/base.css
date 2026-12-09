@@ -37,6 +37,9 @@ footer a { color: #b5bcc3; text-decoration: none; margin-left: 18px; } footer a:
 footer a:first-child { margin-left: 0; }
 footer a.by { margin-left: 0; color: inherit; text-underline-offset: 3px; }
 footer a.by:hover, footer a.by:focus-visible { color: #fff; text-decoration: underline; }
+footer .badge { flex-basis: 100%; }
+footer .badge a { display: inline-block; margin-left: 0; }
+footer .badge img { display: block; height: 58px; width: auto; }
 footer .credit { flex-basis: 100%; font-size: 11px; color: #8b939b; line-height: 1.5; }
 footer .credit a { margin-left: 0; color: inherit; text-decoration: underline; text-underline-offset: 3px; }
 
