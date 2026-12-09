@@ -8,6 +8,12 @@ Format: `## YYYY-MM-DD — title`, then what changed, why, the branch or commits
 - Added a live Shields.io count next to the download link so readers can see the total number of `Unison.dmg` downloads across GitHub releases.
 - Verified that the badge showed 227 downloads, matching the sum across six public GitHub releases.
 
+## 2026-11-20 — Play listing aimed at search, and a Share button for the Mac app link (main)
+- **Why:** searching "Unison" on Play put the app far down a page of other Unison apps, and the listing only mentioned the required Mac app in its last line. On the phone's pairing screen, "Copy" put the Mac link on the phone's clipboard, which is no use before clipboard sync is paired.
+- **What:** `docs/play/listing.md`: title `Unison: Phone to Mac Sync`, short description now opens with "Needs free Unison for Mac", the full description says so in its second paragraph, plus notes on the first screenshot's caption and the developer name. `ui/setup/PairStep.kt`: a **Share** button next to Copy opens the share sheet with "Get Unison for Mac: https://venu005.github.io/unison".
+- **Pushed to Play** with the `gplay` CLI (en-US title, short and full description; the full description now keeps its line breaks, which the hand-pasted one had lost). Play reviews listing changes before they go live. New service account `unison-play@stepbell-play-47b22f.iam.gserviceaccount.com` (Cloud project "Stepbell Play"), key at `~/.gplay/unison-play-key.json`, granted Unison in Play Console by the owner. See DEV-GUIDE.
+- **Verified:** `./gradlew :core:test :app:testDebugUnitTest :app:assembleDebug` passes. The listing read back from a fresh Play edit matches. The Share button isn't tried on a device yet; it ships in the next Android release.
+
 ## 2026-11-17 — Release Mac 0.4.5 and point the website at it (main)
 - **What:** published https://github.com/Venu005/unison/releases/tag/v0.4.5 (`Unison.dmg`, universal, SHA-256 `7bdffc70…5e51`) with `scripts/make-release.sh`, and set `version: '0.4.5'` in `website/site.config.js`. Also committed the regenerated `mac/MacDroid/Info.plist` (0.4.5 / 9).
 - **Verified:** the `releases/latest/download/Unison.dmg` URL returns a file with the same SHA-256. Website `npm test` 34/34, build without warnings, `npm run check` ok.

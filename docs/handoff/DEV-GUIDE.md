@@ -142,6 +142,7 @@ ANDROID_SERIAL=<serial> ./gradlew :app:installDebug
   After that, test on that phone through Play's internal or closed track, or uninstall and reinstall.
 - Bump `versionCode` and `versionName` in `android/app/build.gradle.kts` for every upload.
 - The paperwork for Play Console is in `docs/play/`.
+- **Play from the terminal (`gplay`, `brew install tamtom/tap/gplay`):** signs in as service account `unison-play@stepbell-play-47b22f.iam.gserviceaccount.com` with the key at `~/.gplay/unison-play-key.json` (never in the repo). It has Unison's "Edit store listing" permission in Play Console. Flow: `gplay edits create --package dev.macdroid.app`, then `gplay listings get|patch … --edit <id> --locale en-US`, `gplay edits validate`, `gplay edits commit`. Commit sends changes for review. Play doesn't render markdown, so strip `**` from `listing.md` text.
 
 ## Conventions
 - Swift Testing (`@Test`, `#expect`) on the Mac and JUnit4 on Android; TDD for logic.

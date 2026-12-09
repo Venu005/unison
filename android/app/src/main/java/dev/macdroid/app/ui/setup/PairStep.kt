@@ -3,6 +3,7 @@ package dev.macdroid.app.ui.setup
 import android.Manifest
 import android.content.ClipData
 import android.content.ClipboardManager
+import android.content.Intent
 import android.widget.Toast
 import androidx.activity.compose.LocalActivity
 import androidx.activity.compose.rememberLauncherForActivityResult
@@ -116,6 +117,14 @@ fun PairStep(viewModel: PairingViewModel, macName: String?) {
                         context.getSystemService(ClipboardManager::class.java).setPrimaryClip(ClipData.newPlainText("Unison for Mac", "https://$MAC_APP_URL"))
                         Toast.makeText(context, "Link copied", Toast.LENGTH_SHORT).show()
                     }) { Text("Copy") }
+                    // The link is needed on the Mac, and clipboard sync only works after pairing, so offer the share
+                    // sheet (email, chat, Quick Share) to get it there.
+                    TextButton(onClick = {
+                        val send = Intent(Intent.ACTION_SEND).setType("text/plain")
+                            .putExtra(Intent.EXTRA_SUBJECT, "Unison for Mac")
+                            .putExtra(Intent.EXTRA_TEXT, "Get Unison for Mac: https://$MAC_APP_URL")
+                        context.startActivity(Intent.createChooser(send, "Send the Mac app link"))
+                    }) { Text("Share") }
                 }
             }
             NumberedCard(2, "Open Unison on the Mac. It shows a QR code.")

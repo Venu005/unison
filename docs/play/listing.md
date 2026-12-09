@@ -1,13 +1,17 @@
 # Store listing (Play Console → Grow users → Store presence → Main store listing)
 
-**App name** (30 characters at most): `Unison`. If Play says the name is taken, use `Unison – Phone to Mac`.
+**App name** (30 characters at most; this one is 25): `Unison: Phone to Mac Sync`. Play search weighs the title most, and people search for what the app does ("phone to mac", "mac sync"), not for a name they haven't heard yet. Plain `Unison` ranked far down a page of other Unison apps (2026-11-20).
 
-**Short description** (80 characters at most; this one is 78):
-> Your Android phone on your Mac: files, notifications, clipboard, calls, screen
+**Short description** (80 characters at most; this one is 77):
+> Needs free Unison for Mac. Files, notifications, calls & clipboard over Wi-Fi
+
+It opens with the Mac app because most people read only this line and the screenshots, and the phone app does nothing without it.
 
 **Full description:**
 
 > Unison connects your Android phone and your Mac directly over your own Wi-Fi. No account, no cloud, nothing to sign up for.
+>
+> **Works with the free Unison for Mac app.** Get it from venu005.github.io/unison (macOS 14 or later), open it, and scan its QR code with this app.
 >
 > **What you can do**
 > • Send files both ways: drop a file on Unison in your Mac's menu bar, or share anything on your phone to "Send to Mac". Big files resume if the connection drops.
@@ -26,6 +30,10 @@
 >
 > **You'll need**
 > Unison for Mac (free, macOS 14 or later) from venu005.github.io/unison. Open it, scan its QR code with this app, and you're paired.
+
+**First screenshot:** its caption should say the Mac app is needed, for example "Free Mac app at venu005.github.io/unison". See `screenshots.md`.
+
+**Developer name** (Play Console → Settings → Developer account → Account details): shows as "venusai" in search; consider "Unison".
 
 **App category:** Tools. **Tags:** File transfer, Productivity.
 
